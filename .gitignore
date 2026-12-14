@@ -1,0 +1,31 @@
+# Credentials, local configuration and development tools
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*
+*secrets*
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.ipynb_checkpoints/
+.DS_Store
+
+# Private inputs, processed data, output and local packages
+data/
+output/
+build/
+*.mp3
+*.wav
+*.m4a
+*.log
+*.zip
+*-transcript.json
+results.txt
