@@ -49,3 +49,28 @@ class TranscribeTests(unittest.TestCase):
                                         "StartTranscriptionJob")
         with self.assertRaises(ClientError):
             lambda_handler({"Records": [record()]}, None)
+
+    def test_empty_event(self, client):
+        self.assertEqual(
+            lambda_handler({"Records": []}, None),
+            []
+        )
+        client.assert_not_called()
+
+    def test_alternate_bucket_names(self, client):
+        env = {
+            "INPUT_BUCKET": "lab-audio",
+            "OUTPUT_BUCKET": "other-text"
+        }
+
+        with patch.dict(os.environ, env, clear=True):
+            lambda_handler({"Records": [record()]}, None)
+
+        start = client.return_value.start_transcription_job
+
+        start.assert_called_once()
+
+        self.assertEqual(
+            start.call_args.kwargs["OutputBucketName"],
+            "other-text"
+        )
